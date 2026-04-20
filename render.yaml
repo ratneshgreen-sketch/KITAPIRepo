@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: kit-api
+    runtime: node
+    plan: free
+    region: singapore        # Closest to India; change if you prefer
+    branch: main
+    rootDir: kit-api         # Remove this line if kit-api is the repo root
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://khushbindutechnologies.com,https://www.khushbindutechnologies.com
+      # Set the rest in the Render dashboard (mark as "Secret"):
+      #   SUPABASE_URL
+      #   SUPABASE_SERVICE_KEY
+      #   IP_SALT
+      #   ADMIN_EMAIL
+      #   ADMIN_PASSWORD_HASH
+      #   JWT_SECRET
+      #   JWT_EXPIRES_IN  (optional, default 8h)
+      #   RESEND_API_KEY  (optional)
