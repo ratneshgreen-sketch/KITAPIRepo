@@ -5,7 +5,6 @@ services:
     plan: free
     region: singapore        # Closest to India; change if you prefer
     branch: main
-    rootDir: kit-api         # Remove this line if kit-api is the repo root
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /healthz
